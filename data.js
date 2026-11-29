@@ -11,12 +11,21 @@
    spot: LG(...) where to queue / which door, only when the source says so (e.g. 'Seongsu Stn. Exit 4, left door')
    rate: DiningCode user rating {s: score/5, n: reviews, u: DiningCode id}
 */
-const DATA_DATE = '2026-11-23';
+const DATA_DATE = '2026-11-30';
 const LG = (zh, en, ko) => ({ zh, en, ko });  // (not "L": Leaflet uses window.L)
 const PP = 'https://popply.co.kr/popup/';
 const POPS = [
 
 /* =================== POP-UPS =================== */
+{id:'wydseoul',gk:'draw',grp:'pop',sub:'game',name:'2027 서울 세계청년대회 팝업 홍보관 \'용기의 길, 서울에서 세계로\' (카페 517랩)',t:LG('2027首尔世界青年节 宣传快闪馆','Seoul World Youth Day 2027 pop-up','2027 서울 세계청년대회 팝업 홍보관'),brand:'2027 서울 세계청년대회 조직위원회',
+ addr:'서울 성동구 연무장길 31-1 (카페 517랩)',ll:[37.5434,127.0528],est:true,start:'12.02',endTxt:'12.06',end:'2026-12-06T21:00:00+09:00',h:'11:00–21:00',entry:'walkin',type:'exp',
+ g:LG('答题抽奖','Quiz & draw','퀴즈 추첨'),
+ note:LG('入场方式报道未写明，纪念品数量未说明，以官方为准','Entry method and souvenir quantities not stated — check official channels','입장 방식·기념품 수량 미기재, 공식 안내 확인'),
+ perks:[[LG('参加韩/英文世界青年节问答，可抽气球纪念品','Take the Korean/English WYD quiz for a chance at an air-ball souvenir draw','한·영 세계청년대회 퀴즈 참여 시 에어볼 기념품 추첨'),'draw'],
+        [LG('盖四色印章拼出大会官方标志','Collect four colour stamps to complete the official logo','네 가지 색 스탬프로 대회 공식 로고 완성'),'exp'],
+        [LG('教宗良十四世真人大小立牌及吉祥物호비·코비拍照区','Photo zones with a life-size Pope Leo XIV cut-out and mascots Hobi & Kobi','레오 14세 교황 실물 크기 등신대·마스코트 호비·코비 포토존'),'exp']],
+ src:'https://www.ajunews.com/view/20261125173737271'},
+
 {id:'lmrflnyong',gk:'draw',grp:'pop',sub:'fashion',name:'LMR X 플뇽이 팝업 @ 서울숲',t:LG('LMR × 플뇽이 首尔林快闪','LMR × Flnyong pop-up @ Seoul Forest','LMR X 플뇽이 팝업 @ 서울숲'),brand:'LMR',
  addr:'서울 성동구 서울숲4길 16-30 (LMR 서울숲 하우스)',ll:[37.5476,127.0428],est:true,start:'11.17',endTxt:'12.13',end:'2026-12-13T20:00:00+09:00',h:'11:00–20:00',entry:'walkin',type:'gift',
  g:LG('100%中奖','100% win','100% 당첨'),
@@ -52,27 +61,12 @@ const POPS = [
         [LG('把自己的回忆存进 T Factory 记忆储藏室','Store your memory in the T Factory vault','나의 기억을 T 팩토리 기억저장소에 저장'),'exp']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/6f992cec%2Ce748%2C4980%2C9308%2C4a5570587227',src:PP+'6708',src2:'SK텔레콤 뉴스룸'},
 
-{id:'muulm',grp:'pop',sub:'scent',name:'묾 팝업 : 공기 (MUULM 첫 번째 POP-UP)',t:LG('MUULM「空气」香氛快闪','MUULM “Air” fragrance pop-up','묾 팝업 : 공기'),brand:'MUULM',
- addr:'서울 성동구 연무장길 17 (스토리칸 성수 1층)',ll:[37.5438,127.0515],est:true,start:'11.17',endTxt:'11.23',end:'2026-11-23T21:00:00+09:00',h:'11:00–21:00',entry:'walkin',type:'exp',
- g:LG('25款香','25 scents','25가지 향'),
- note:LG('今天最后一天；网上有“送小样/周边”的说法，官方未写明，以官方为准','Last day today; gift claims online are not in the official text — check on site','오늘 마지막 날, 굿즈·샘플 증정은 공식 안내에 없음 — 현장 확인'),
- perks:[[LG('体验 25 种香气','Try 25 scents','25가지 향 체험'),'exp']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/f9b6abb9%2C3955%2C40b0%2C8d32%2C085a82b66119',src:PP+'6735'},
-
 {id:'ongredients',gk:'lotion',grp:'pop',sub:'beauty',name:'온그리디언츠 팝업 : ddalgi HOUSE',t:LG('ongredients 草莓屋快闪','ongredients ddalgi HOUSE','온그리디언츠 딸기 HOUSE'),brand:'ongredients',
  addr:'서울 성동구 연무장길 65',ll:[37.5422281,127.0568117],start:'11.13',endTxt:'2027.02.10',end:'2027-02-10T21:00:00+09:00',h:'12:00–21:00',entry:'walkin',type:'gift',
  g:LG('到店送礼','Free gift','방문 선물'),
  perks:[[LG('到店即送：粉色帆布袋、粉色乳液 80ml 正装（送完为止）','Just visit: pink tarp bag + pink lotion 80 ml full size (while stocks last)','방문만 해도 핑크 타포린백 + 핑크 로션 80ml 본품 (소진 시 종료)'),'gift'],
         [LG('草莓主题拍照空间','Strawberry-themed photo space','딸기 테마 포토존'),'exp']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/35272493%2C85e4%2C4133%2Cb1c0%2Cf816481bec6a',src:PP+'6651'},
-
-{id:'centelle',gk:'sample',grp:'pop',sub:'beauty',name:'센슬 마켓 팝업 (무신사 뷰티 스페이스1)',t:LG('센슬 Market 美妆市集','센슬 Market beauty pop-up','센슬 마켓 뷰티 팝업'),brand:'센슬 Market',
- addr:'서울 성동구 연무장길 81 (무신사 뷰티 스페이스1)',ll:[37.5417012,127.0582575],start:'11.18',endTxt:'11.29',end:'2026-11-29T19:00:00+09:00',h:'11:00–19:00',entry:'walkin',type:'gift',
- g:LG('不买也送','Gift, no purchase','구매 없이 선물'),
- perks:[[LG('不买也能领随机赠品','Random gift even without buying','구매하지 않아도 랜덤 사은품'),'gift'],
-        [LG('购买再加赠品，最低 6.5 折','Extra gifts with purchase, up to 35% off','구매 시 추가 사은품, 최대 35% 할인'),'deal'],
-        [LG('幸运抽奖','Lucky draw','럭키드로우'),'draw']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/aa2c261b%2C7fb2%2C4930%2Caf58%2Cee23566b4c63',src:PP+'6721'},
 
 {id:'bbia',grp:'pop',sub:'beauty',name:'삐아 팝업 : 11월 프로모션',t:LG('bbia 11 月快闪','bbia November pop-up','삐아 11월 팝업'),brand:'bbia',
  addr:'서울 성동구 연무장3길 17',ll:[37.5451508,127.0517327],start:'11.10',endTxt:'11.30',end:'2026-11-30T21:00:00+09:00',h:'11:00–21:00',entry:'walkin',type:'deal',
@@ -81,13 +75,6 @@ const POPS = [
         [LG('11/19–11/22 带准考证可挑战大号“抓抓乐”','19–22 Nov: bring a suneung exam ticket for the large scoop challenge','11/19–11/22 수험표 인증 시 스쿱 L 사이즈 도전'),'exp']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/640583cb%2C0323%2C4c3a%2Cb4f4%2Cb624113f3dfa',src:PP+'6671'},
 
-{id:'bray',gk:'coffee',grp:'pop',sub:'beauty',name:'브레이 성수 팝업',t:LG('BRAY 唇妆快闪','BRAY lip pop-up','브레이 립 팝업'),brand:'BRAY',
- addr:'서울 성동구 성수이로 88',ll:[37.5426727,127.0567771],start:'11.12',endTxt:'11.25',end:'2026-11-25T20:00:00+09:00',h:'11:00–20:00',entry:'walkin',type:'gift',
- g:LG('免费咖啡','Free coffee','무료 커피'),
- perks:[[LG('发现场 Instagram 快拍，免费领咖啡或蜂蜜洋甘菊茶（不用买）','Post a story on Instagram → free coffee or honey chamomile tea (no purchase needed)','인스타 스토리 업로드 시 커피 또는 꿀캐모마일티 무료 (구매 불필요)'),'gift'],
-        [LG('唇部产品买一送一、3 秒抓抓乐','Lip products 1+1, 3-second scoop event','립 1+1, 3초 스쿱 이벤트'),'deal']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/06151d29%2C8bda%2C437c%2C9f7a%2C5a13f03cf99a',src:PP+'6635'},
-
 {id:'zzappy',gk:'showerball',grp:'pop',sub:'beauty',name:'째피 팝업 (OFF BEAUTY 성수)',t:LG('ZZAPPY 身体护理快闪','ZZAPPY body-care pop-up','째피 바디케어 팝업'),brand:'ZZAPPY',
  addr:'서울 성동구 연무장3길 9 (OFF BEAUTY)',ll:[37.5446694,127.051352],start:'11.11',endTxt:'12.08',end:'2026-12-08T22:00:00+09:00',h:'10:00–22:00',entry:'walkin',type:'gift',
  g:LG('送浴球','Shower ball gift','샤워볼 증정'),
@@ -95,23 +82,6 @@ const POPS = [
         [LG('满 5 万韩元送旅行套装','₩50,000+ → travel kit','5만 원 이상 구매 시 여행용 키트'),'gift'],
         [LG('部分产品最高 6 折','Selected items up to 40% off','일부 제품 최대 40% 할인'),'deal']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/e2d6f039%2Ca4b0%2C44f7%2Cbdb7%2C328b356d6bac',src:PP+'6673'},
-
-{id:'heartpercent',gk:'lip',grp:'pop',sub:'beauty',name:'하트퍼센트 × 이니미니 LIPSKIN 팝업',t:LG('Heart Percent × inimini 唇妆快闪','Heart Percent × inimini LIPSKIN','하트퍼센트 × 이니미니 LIPSKIN'),brand:'Heart Percent',
- addr:'서울 성동구 성수이로7가길 8',ll:[37.5408783,127.0551998],start:'11.12',endTxt:'11.26',end:'2026-11-26T20:30:00+09:00',h:'11:30–20:30',entry:'walkin',type:'gift',
- g:LG('送唇釉','Lip gift','립 증정'),
- note:LG('Popply 提到预约后到店可领随机化妆品，具体以官方 Instagram 为准','Popply mentions a random cosmetic for visitors who book first — check the brand’s Instagram','Popply에 사전 예약 후 방문 시 랜덤 화장품 증정 안내 — 공식 인스타그램 확인'),
- perks:[[LG('到店唇部产品正装赠送活动','Full-size lip product giveaway for visitors','방문객 립 제품 본품 증정'),'gift'],
-        [LG('快闪价 75 折 + inimini 跳蚤市集','25% off + inimini flea market','25% 할인 + 이니미니 플리마켓'),'deal']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/30adbfae%2C7fbd%2C42ac%2Cac0f%2C367e7f3d8b9e',src:PP+'6677'},
-
-{id:'dralthea',gk:'cleanser',grp:'pop',sub:'beauty',name:'닥터엘시아 345 시크릿 프로젝트 (올리브영 뷰티 맨션 성수)',t:LG('Dr.Althea 345 秘密项目','Dr.Althea 345 Secret Project','닥터엘시아 345 시크릿 프로젝트'),brand:'Dr.Althea',
- addr:'서울 성동구 성수이로 108 (올리브영 뷰티 맨션 성수)',ll:[37.5445395,127.0573705],start:'11.01',endTxt:'11.28',end:'2026-11-28T22:00:00+09:00',h:'10:00–22:00',
- hx:LG('体验和购买活动只在 11:00–19:00','Games & purchase events 11:00–19:00 only','체험·구매 이벤트는 11:00–19:00'),entry:'walkin',type:'gift',
- g:LG('送洁面乳','Free cleanser','클렌저 증정'),
- perks:[[LG('10 秒内找出真的 345 洁面乳：成功送正装，失败送 2 个小样','Find the real 345 cleanser in 10 s: win full size, or 2 samples','10초 안에 진짜 345 클렌저 찾기: 성공 시 본품, 실패 시 샘플 2개'),'gift'],
-        [LG('买 1 件即可抽奖，100% 中奖','Buy any item → 100% win lucky draw','1개 구매 시 100% 당첨 럭키드로우'),'draw'],
-        [LG('满 3 万 / 5 万 / 7 万 / 10 万 / 20 万韩元分档送礼','Tiered gifts at ₩30k / 50k / 70k / 100k / 200k','3만 / 5만 / 7만 / 10만 / 20만 원 구매 금액별 사은품'),'gift']],
- src:'https://www.instagram.com/dr.althea_korea_official/',src2:'小红书 @首尔学姐情报便利店'},
 
 {id:'longtake',gk:'gift',grp:'pop',sub:'scent',name:'롱테이크 팝업',t:LG('LONGTAKE 香氛快闪','LONGTAKE fragrance pop-up','롱테이크 향수 팝업'),brand:'LONGTAKE',
  addr:'서울 성동구 아차산로 103',ll:[37.5450426,127.0558154],start:'10.01',endTxt:'12.31',end:'2026-12-31T22:00:00+09:00',h:'10:00–22:00',entry:'walkin',type:'gift',
@@ -126,26 +96,12 @@ const POPS = [
         [LG('全场 9 折','10% off everything','전 품목 10% 할인'),'deal']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/7108bf01%2C324f%2C488c%2Cb812%2C1d7422ea288e',src:PP+'5791'},
 
-{id:'lensis',grp:'pop',sub:'beauty',name:'렌시스 팝업',t:LG('LENSIS 美瞳快闪','LENSIS contact lens pop-up','렌시스 렌즈 팝업'),brand:'LENSIS',
- addr:'서울 성동구 연무장길 44',ll:[37.542723,127.0540819],start:'09.29',endTxt:'11.29',end:'2026-11-29T22:00:00+09:00',h:'10:00–22:00',entry:'walkin',type:'deal',
- g:LG('专属优惠','Pop-up deals','팝업 한정 혜택'),
- perks:[[LG('新品和人气款，快闪专属优惠（官方未写具体内容）','New & best-selling lenses with pop-up-only offers (details not published)','신제품·인기 렌즈, 팝업 한정 혜택 (세부 내용 미공개)'),'deal']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/bb2efa45%2Cdec6%2C4fb1%2Caff9%2C1d5ce234f207',src:PP+'6226'},
-
 {id:'torriden',grp:'pop',sub:'beauty',name:'토리든 커넥트 성수 : CONNECT DEEP DIVE',t:LG('Torriden 沉浸式肌肤体验','Torriden CONNECT DEEP DIVE','토리든 커넥트 성수 CONNECT DEEP DIVE'),brand:'Torriden',
  addr:'서울 성동구 성수이로7가길 17',ll:[37.5418318,127.0553011],start:'07.15',endTxt:'12.31',end:'2026-12-31T20:00:00+09:00',h:'11:00–20:00',entry:'walkin',type:'exp',
  g:LG('皮肤检测','Skin test','피부 진단'),
  perks:[[LG('互动游戏和肌肤状态检测','Games and skin check','게임과 피부 상태 측정'),'exp'],
         [LG('沉浸式拍照装置','Immersive photo installation','몰입형 포토존'),'exp']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/afbbc31a%2C8890%2C43bd%2C8328%2C2ae924333705',src:PP+'5790',src2:'小红书 @Popvia'},
-
-{id:'mama',grp:'pop',sub:'kpop',name:'2026 MAMA AWARDS 공식 팝업 (올리브영N 성수)',t:LG('2026 MAMA AWARDS 官方快闪','2026 MAMA AWARDS official pop-up','2026 MAMA AWARDS 공식 팝업'),brand:'MAMA',
- addr:'서울 성동구 연무장7길 13 (올리브영N 성수)',ll:[37.544177,127.0544868],start:'11.14',endTxt:'11.23',end:'2026-11-23T22:30:00+09:00',h:'10:00–22:30',
- hx:LG('可能视现场情况提前结束','May close early depending on crowds','현장 상황에 따라 조기 마감될 수 있음'),entry:'walkin',type:'exp',
- g:LG('官方周边','Official goods','공식 굿즈'),
- perks:[[LG('MAMA 官方周边 + 花生漫画 / 史努比联名周边','Official MAMA goods + Peanuts / Snoopy collab goods','MAMA 공식 굿즈 + 피너츠·스누피 협업 굿즈'),'sale'],
-        [LG('CASETiFY 联名','CASETiFY collab','케이스티파이 협업'),'sale']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/ce5b03ae%2Cea0f%2C43e4%2C9557%2C645c3e7844ed',src:PP+'6683'},
 
 {id:'kpopgoods',grp:'pop',sub:'kpop',name:'Kpop 굿즈스토어 (맵달)',t:LG('K-pop 周边店 mapdal','mapdal K-pop goods store','맵달 K-pop 굿즈스토어'),brand:'mapdal',
  addr:'서울 성동구 성수이로16길 5 4층',ll:[37.541288,127.0572471],start:'06.01',endTxt:'2027.12.31',end:'2027-12-31T18:00:00+09:00',h:'09:00–18:00',entry:'walkin',type:'exp',
@@ -175,36 +131,12 @@ const POPS = [
  perks:[[LG('AR 扫码任务、体感互动、解谜闯关','AR missions, motion games, puzzles','AR 미션, 체감형 게임, 방탈출'),'exp'],[LG('巨型小新立牌和剧场版名场景','Giant Shin-chan photo spots and movie scenes','대형 짱구 포토존과 극장판 명장면'),'exp']],
  img:'https://d8nffddmkwqeq.cloudfront.net/store/8252c35b%2C7ae0%2C4e65%2C9703%2C1383e25e3018',src:PP+'5949',src2:'小红书 @FELIX果味实验室'},
 
-{id:'buttershop',gk:'keyring',grp:'pop',sub:'char',name:'버터샵 팝업 (이구홈 성수 1호점)',t:LG('BUTTER SHOP 圣诞快闪','BUTTER SHOP Christmas pop-up','버터샵 크리스마스 팝업'),brand:'BUTTER SHOP',
- addr:'서울 성동구 연무장길 57 (이구홈 성수)',ll:[37.5423855,127.055807],start:'10.30',endTxt:'11.26',end:'2026-11-26T22:00:00+09:00',h:'11:00–22:00',entry:'walkin',type:'gift',
- g:LG('送钥匙扣','Keyring gift','키링 증정'),
- perks:[[LG('购买送黄油钥匙扣（前 100 名）','Butter keyring with purchase (first 100)','구매 시 버터 키링 (선착순 100명)'),'gift'],[LG('圣诞单品、芝麻街系列','Christmas items, Sesame Street','크리스마스 상품, 세서미 스트리트'),'sale']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/94c1fa56%2Cafb1%2C4b71%2C8cec%2C647f85d9c5e4',src:PP+'6480'},
-
-{id:'pubg',grp:'pop',sub:'game',name:'배틀그라운드 팝업 (PUBG 성수)',t:LG('绝地求生 PUBG 快闪','PUBG: BATTLEGROUNDS pop-up','배틀그라운드 팝업 (PUBG 성수)'),brand:'PUBG',
- addr:'서울 성동구 왕십리로4길 5',ll:[37.5459016,127.0456147],start:'11.17',endTxt:'11.29',end:'2026-11-29T20:00:00+09:00',h:'11:00–20:00',entry:'walkin',type:'exp',
- g:LG('VR任务','VR mission','VR 미션'),
- perks:[[LG('VR 生存任务、AR 小卡、咖啡挑战','VR survival mission, AR photo card, café challenge','VR 생존 미션, AR 포토카드, 카페 챌린지'),'exp'],[LG('幸运抽奖','Lucky draw','럭키드로우'),'draw']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/969bd8c9%2Cebd2%2C43a3%2Ca04a%2C996281e7e5c0',src:PP+'6692'},
-
-{id:'obang',grp:'pop',sub:'life',name:'오방, 오감: 취향을 찾는 다섯 가지 감각 팝업',t:LG('五方·五感 生活方式快闪','Obang, Five Senses lifestyle pop-up','오방, 오감 라이프스타일 팝업'),brand:'오방, 오감',
- addr:'서울 성동구 연무장17길 10',ll:[37.5417311,127.0615528],start:'11.19',endTxt:'11.29',end:'2026-11-29T20:00:00+09:00',h:'11:00–20:00',entry:'walkin',type:'exp',
- g:LG('五感体验','5 senses','오감 체험'),
- perks:[[LG('用视觉、触感、光线、香气等五种感官找自己的喜好','Find your taste through sight, touch, light, scent and more','시각·촉감·빛·향기로 내 취향 찾기'),'exp']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/1cef96e4%2Cca65%2C45b5%2C87a9%2Ced36777150bb',src:PP+'6684'},
-
 {id:'shinramyun',grp:'pop',sub:'food',name:'신라면분식 더 팩토리 팝업',t:LG('辛拉面分食 The Factory','Shin Ramyun Bunsik: The Factory','신라면분식 더 팩토리'),brand:'Shin Ramyun',
  addr:'서울 성동구 성수일로4길 52',ll:[37.5424984,127.0543264],start:'06.16',endTxt:'12.16',end:'2026-12-16T18:00:00+09:00',h:'09:00–18:00',entry:'walkin',type:'exp',
  g:LG('DIY拉面','DIY ramyun','DIY 라면'),
  perks:[[LG('自选面、汤料、配料的 DIY 拉面','Build-your-own ramyun','면·스프·토핑을 고르는 DIY 라면'),'exp'],[LG('海外版拉面试吃','Tasting of overseas editions','해외 라면 시식'),'taste']],
  note:LG('入场方式写的是“提前预约 & 现场排队”，但没公布预约平台；1 楼商店不用预约，2 楼煮面区现场取号排队。结束日期各平台不一致（11/30 或 12/16），以官方为准','Listed as “advance booking & on-site queue” but no booking platform is named; the 1F shop needs no booking, the 2F cooking area uses an on-site queue ticket. End date differs between sites (30 Nov or 16 Dec)','입장: 사전예약 & 현장대기(예약 채널 미공개). 1층 매장은 예약 불필요, 2층 조리 공간은 현장 대기. 종료일은 출처마다 다름(11/30 또는 12/16)'),
  img:'https://d8nffddmkwqeq.cloudfront.net/store/2c923895%2Ca8ac%2C4228%2Cb846%2Cea19aad9f929',src:PP+'5243',src2:'popga · tastekoreanfood'},
-
-{id:'badabites',gk:'taste',grp:'pop',sub:'food',name:'BADA BITES K-씨푸드 팝업',t:LG('BADA BITES 韩国海鲜快闪','BADA BITES K-seafood pop-up','BADA BITES K-씨푸드 팝업'),brand:'BADA BITES',
- addr:'서울 성동구 연무장9길 4 (노스 성수점 1층)',ll:[37.5427012,127.0559718],start:'11.19',endTxt:'11.28',end:'2026-11-28T19:00:00+09:00',h:'11:30–19:00',entry:'walkin',type:'gift',
- g:LG('免费试吃','Free tasting','무료 시식'),
- perks:[[LG('韩国水产食品现场免费试吃','Free tastings of Korean seafood products','한국 수산식품 무료 시식'),'taste'],[LG('主厨菜单、烹饪表演和体验活动','Chef menu, cooking show and activities','셰프 메뉴, 쿠킹 퍼포먼스, 체험'),'exp']],
- img:'https://d8nffddmkwqeq.cloudfront.net/store/a44b3da3%2C35e9%2C4666%2Ca957%2Cf653773e8f1d',src:PP+'6669'},
 
 {id:'doredore',grp:'pop',sub:'food',name:'도레도레 팝업 : 서울모찌치즈케이크 (카페 파벤점)',t:LG('DOREDORE 首尔麻薯芝士蛋糕（堂食）','DOREDORE Seoul Mochi Cheesecake (café)','도레도레 서울모찌치즈케이크 (카페)'),brand:'DOREDORE',
  addr:'서울 성동구 성수이로 65 (카페 파벤)',ll:[37.5409762,127.0554539],start:'11.18',endTxt:'12.31',end:'2026-12-31T21:00:00+09:00',h:'10:00–21:00',
