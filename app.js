@@ -285,7 +285,7 @@ const $=id=>document.getElementById(id);
 /* ================= map adapters (Naver Maps when a key is set, OpenStreetMap otherwise) ================= */
 const CFG=window.SEONGSU_CONFIG||{};
 const coarse=()=>matchMedia('(pointer:coarse)').matches;
-const BOUNDS=[[37.530,127.025],[37.556,127.075]];
+const BOUNDS=[[37.41,126.76],[37.70,127.19]];   // all of Seoul, so a searched shop outside Seongsu can be shown; the map still opens on Seongsu
 function leafletAdapter(el){
   const map=L.map(el,{zoomControl:false,zoomSnap:.5,minZoom:14,maxZoom:19,maxBounds:BOUNDS,maxBoundsViscosity:.8}).setView(FALLBACK,17);
   let fail=0;
@@ -421,7 +421,10 @@ const ALL=(()=>{let svc=null,ready=null,ms=new Map(),timer=0;const cache={},plac
       const ts=tiles(MAP.bounds()).slice(0,24);S.allBusy=true;status();
       const b=MAP.bounds(),cy=(b[0][0]+b[1][0])/2/SZ,cx=(b[0][1]+b[1][1])/2/SZ;ts.sort((p,q)=>Math.hypot(p[0]+.5-cy,p[1]+.5-cx)-Math.hypot(q[0]+.5-cy,q[1]+.5-cx));
       for(const tl of ts){for(const k of S.allK)await fetchTile(tl,k);draw();}S.allBusy=false;draw();},250);}
-  async function search(q){try{await load();}catch(e){return [];}return new Promise(res=>svc.keywordSearch(q,(d,st)=>res(st===kakao.maps.services.Status.OK?d:[]),{rect:'127.035,37.536,127.068,37.552',size:15}));}
+  // Seongsu first, then the rest of Seoul (so a shop in Sinsa or Hannam can still be found by name)
+  const kw=(q,rect)=>new Promise(res=>svc.keywordSearch(q,(d,st)=>res(st===kakao.maps.services.Status.OK?d:[]),{rect,size:15}));
+  async function search(q){try{await load();}catch(e){return [];}const [near,far]=await Promise.all([kw(q,'127.035,37.536,127.068,37.552'),kw(q,'126.76,37.41,127.19,37.70')]);
+    const seen=new Set(near.map(d=>d.id));return near.concat(far.filter(d=>!seen.has(d.id))).slice(0,20);}
   function add(d,kind){if(!places[d.id])places[d.id]={...d,kind:kind||'shop',ll:[+d.y,+d.x]};return places[d.id];}
   return {idle,draw,status,search,add,sdk:load,get:id=>places[id],reset(){ms=new Map();},has:()=>!!key};})();
 const KCAT={food:['meal','korean','food'],cafe:['cafe','cafe','sweet'],shop:['fashion','fstore','shop'],beauty:['beauty','bstore','shop']};
